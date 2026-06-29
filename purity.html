@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purity Guarantee | Saisharanya RO & Cool Water</title>
+    <meta name="description" content="Learn about our 10-stage RO purification process in Kalwakurthy. Safe, mineral-rich drinking water. Call 9490103736.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-lang="en">
+
+    <!-- Top Announcement Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-info">
+                <span><i class="fa-solid fa-location-dot"></i> <span data-i18n="topLoc">Balaram Nagar, Kalwakurthy</span></span>
+                <span><i class="fa-solid fa-phone"></i> <span data-i18n="topCall">Order Line:</span> <strong>+91 9490103736</strong></span>
+            </div>
+            <div class="top-actions">
+                <div class="top-badges">
+                    <span class="badge-pill"><i class="fa-solid fa-droplet"></i> <span data-i18n="badgeRo">10-Stage RO Purified</span></span>
+                    <span class="badge-pill"><i class="fa-solid fa-snowflake"></i> <span data-i18n="badgeCool">Icy Chilled Water</span></span>
+                    <span class="badge-pill"><i class="fa-solid fa-truck-ramp-box"></i> <span data-i18n="badge5km">Supply up to 5km Out of Town</span></span>
+                </div>
+                <div class="lang-switcher-pill">
+                    <i class="fa-solid fa-globe"></i>
+                    <button class="lang-btn active" id="langEnBtn" onclick="switchLanguage('en')">English</button>
+                    <span class="lang-divider">|</span>
+                    <button class="lang-btn" id="langTeBtn" onclick="switchLanguage('te')">తెలుగు</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Professional Dashboard Header -->
+    <header class="navbar-header">
+        <nav class="container navbar">
+            <a href="index.html" class="brand-logo">
+                <div class="logo-icon"><i class="fa-solid fa-faucet-drip"></i></div>
+                <div class="logo-text">
+                    <span class="brand-name">SAISHARANYA</span>
+                    <span class="brand-sub">RO & COOL WATER</span>
+                </div>
+            </a>
+
+            <!-- Aligned Corporate Dashboard Navigation -->
+            <ul class="nav-dashboard-menu" id="navLinks">
+                <li><a href="index.html"><i class="fa-solid fa-house"></i> <span data-i18n="navHome">Home</span></a></li>
+                <li><a href="products.html"><i class="fa-solid fa-bottle-water"></i> <span data-i18n="navProducts">Water Cans</span></a></li>
+                <li><a href="subscription.html"><i class="fa-solid fa-calendar-check"></i> <span data-i18n="navSub">Doorstep Pass</span></a></li>
+                <li><a href="purity.html" class="active"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="navPurity">Purity Promise</span></a></li>
+                <li><a href="events.html"><i class="fa-solid fa-champagne-glasses"></i> <span data-i18n="navEvents">Functions</span></a></li>
+                <li><a href="gallery.html"><i class="fa-solid fa-images"></i> <span data-i18n="navGallery">Fleet & Stock</span></a></li>
+                <li><a href="contact.html"><i class="fa-solid fa-address-card"></i> <span data-i18n="navContact">Contact</span></a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="cart-btn" id="cartToggleBtn" aria-label="View Basket">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <a href="https://wa.me/919490103736?text=Hello%20Saisharanya%20Cool%20Water,%20I%20want%20to%20place%20an%20order" target="_blank" class="btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> <span data-i18n="waBtn">WhatsApp Order</span>
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Banner Header -->
+    <section class="page-banner-header">
+        <div class="container page-banner-content">
+            <span class="page-banner-badge"><i class="fa-solid fa-award"></i> <span data-i18n="puritySub">OUR PURITY COMMITMENT</span></span>
+            <h1 class="page-banner-title" data-i18n="purityTitle">10-Stage Advanced RO Purification Process</h1>
+            <p class="page-banner-desc" data-i18n="purityDesc">Every drop of Saisharanya water undergoes rigorous multi-stage filtration to guarantee safety, purity, and essential mineral balance.</p>
+        </div>
+    </section>
+
+    <!-- Purity Section -->
+    <section class="purity-section">
+        <div class="container">
+            <div class="purity-timeline">
+                <div class="timeline-step">
+                    <div class="step-num">01</div>
+                    <div class="step-content">
+                        <h4 data-i18n="st1Title">Raw Water Sourcing</h4>
+                        <p data-i18n="st1Desc">High quality sweet groundwater extracted and double-checked for initial purity.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="step-num">02</div>
+                    <div class="step-content">
+                        <h4 data-i18n="st2Title">Sediment Filter</h4>
+                        <p data-i18n="st2Desc">Removes physical particles, dust, and micro-turbidity completely.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="step-num">03</div>
+                    <div class="step-content">
+                        <h4 data-i18n="st3Title">Activated Carbon</h4>
+                        <p data-i18n="st3Desc">Absorbs organic compounds, chlorine, bad odor, and enhances natural taste.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="step-num">04</div>
+                    <div class="step-content">
+                        <h4 data-i18n="st4Title">High-Pressure RO</h4>
+                        <p data-i18n="st4Desc">Micro-filtration eliminating heavy metals & dissolved solids effectively.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="step-num">05</div>
+                    <div class="step-content">
+                        <h4 data-i18n="st5Title">UV Sterilization</h4>
+                        <p data-i18n="st5Desc">Ultraviolet rays destroy bacteria and micro-organisms for bio-safety.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="step-num">06</div>
+                    <div class="step-content">
+                        <h4 data-i18n="st6Title">Essential Minerals</h4>
+                        <p data-i18n="st6Desc">Enriched with vital minerals like Calcium & Magnesium for daily health.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col brand-col">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-faucet-drip"></i>
+                    <div>
+                        <h3>SAISHARANYA</h3>
+                        <span>RO & COOL WATER</span>
+                    </div>
+                </div>
+                <p class="footer-about-text" data-i18n="footAbout">
+                    Providing 100% purified mineral RO drinking water and icy chilled insulated water cans for households, commercial shops, offices, and auspicious events in Kalwakurthy.
+                </p>
+                <div class="brand-highlight-footer">
+                    <strong data-i18n="footBrandTag">Saisharanya RO & Cool Water - Balaram Nagar, Kalwakurthy</strong>
+                </div>
+            </div>
+
+            <div class="footer-col links-col">
+                <h4 data-i18n="footLinksTitle">Quick Links</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="navHome">Home</span></a></li>
+                    <li><a href="products.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="navProducts">Water Cans Catalog</span></a></li>
+                    <li><a href="subscription.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="navSub">Doorstep Pass</span></a></li>
+                    <li><a href="purity.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="navPurity">Purity Promise</span></a></li>
+                    <li><a href="events.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="navEvents">Bulk Event Supply</span></a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-col">
+                <h4 data-i18n="footContactTitle">Contact & Business Details</h4>
+                <ul class="contact-list">
+                    <li>
+                        <i class="fa-solid fa-user-tie"></i>
+                        <div>
+                            <small data-i18n="proprietorLabel">Proprietor</small>
+                            <strong data-i18n="proprietorFull">Rajashekhar (Appa)</strong>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <small data-i18n="footPhoneLabel">Phone & WhatsApp Orders</small>
+                            <a href="tel:9490103736"><strong>+91 9490103736</strong></a>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <small data-i18n="footLocLabel">Location Address</small>
+                            <strong data-i18n="footLocVal">Balaram Nagar, Kalwakurthy, Telangana 509324</strong>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <small data-i18n="footHoursLabel">Working Hours</small>
+                            <strong data-i18n="footHoursVal">Monday - Sunday: 6:00 AM - 9:00 PM</strong>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container bottom-flex">
+                <p>&copy; 2026 Saisharanya RO & Cool Water. All Rights Reserved.</p>
+                <div class="footer-badges">
+                    <span><i class="fa-solid fa-circle-check"></i> <span data-i18n="footPureTag">100% Pure RO Mineral Water</span></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Order Basket Modal Overlay -->
+    <div class="cart-modal-overlay" id="cartModal">
+        <div class="cart-modal">
+            <div class="cart-modal-header">
+                <h3><i class="fa-solid fa-basket-shopping"></i> <span data-i18n="cartTitle">Your Water Order Summary</span></h3>
+                <button class="close-modal-btn" id="closeCartBtn" aria-label="Close">&times;</button>
+            </div>
+            <div class="cart-modal-body" id="cartItemsContainer">
+                <p class="empty-cart-msg" data-i18n="cartEmpty">Your basket is empty. Please add water cans from the catalog!</p>
+            </div>
+            <div class="cart-modal-footer" id="cartFooter" style="display:none;">
+                <div class="cart-total-row">
+                    <span data-i18n="cartTotalLabel">Total Amount:</span>
+                    <strong id="cartTotalAmount">₹0</strong>
+                </div>
+                
+                <div class="delivery-details-form">
+                    <input type="text" id="custName" placeholder="Your Full Name*" required>
+                    <input type="text" id="custAddress" placeholder="Delivery Address / Landmark in Kalwakurthy*" required>
+                    <input type="tel" id="custPhone" placeholder="Your Phone Number (for delivery contact)*" required>
+                </div>
+
+                <button class="btn-whatsapp-checkout" onclick="checkoutWhatsApp()">
+                    <i class="fa-brands fa-whatsapp"></i> <span data-i18n="cartCheckoutBtn">Confirm Order on WhatsApp (+91 9490103736)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <a href="tel:9490103736" class="floating-call-btn" title="Call 9490103736 Now" aria-label="Call Now">
+        <i class="fa-solid fa-phone-volume"></i>
+    </a>
+
+    <script src="app.js"></script>
+</body>
+</html>

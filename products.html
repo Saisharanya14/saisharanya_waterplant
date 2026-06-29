@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Cans Catalog | Saisharanya RO & Cool Water</title>
+    <meta name="description" content="Order 20L Normal RO Mineral Water Jars and 16L/18L Insulated Chilled Cool Cans in Kalwakurthy. Call 9490103736.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-lang="en">
+
+    <!-- Top Announcement Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-info">
+                <span><i class="fa-solid fa-location-dot"></i> <span data-i18n="topLoc">Balaram Nagar, Kalwakurthy</span></span>
+                <span><i class="fa-solid fa-phone"></i> <span data-i18n="topCall">Order Line:</span> <strong>+91 9490103736</strong></span>
+            </div>
+            <div class="top-actions">
+                <div class="top-badges">
+                    <span class="badge-pill"><i class="fa-solid fa-droplet"></i> <span data-i18n="badgeRo">10-Stage RO Purified</span></span>
+                    <span class="badge-pill"><i class="fa-solid fa-snowflake"></i> <span data-i18n="badgeCool">Icy Chilled Water</span></span>
+                    <span class="badge-pill"><i class="fa-solid fa-truck-ramp-box"></i> <span data-i18n="badge5km">Supply up to 5km Out of Town</span></span>
+                </div>
+                <!-- Language Switcher Pill -->
+                <div class="lang-switcher-pill">
+                    <i class="fa-solid fa-globe"></i>
+                    <button class="lang-btn active" id="langEnBtn" onclick="switchLanguage('en')">English</button>
+                    <span class="lang-divider">|</span>
+                    <button class="lang-btn" id="langTeBtn" onclick="switchLanguage('te')">తెలుగు</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Professional Dashboard Header -->
+    <header class="navbar-header">
+        <nav class="container navbar">
+            <a href="index.html" class="brand-logo">
+                <div class="logo-icon"><i class="fa-solid fa-faucet-drip"></i></div>
+                <div class="logo-text">
+                    <span class="brand-name">SAISHARANYA</span>
+                    <span class="brand-sub">RO & COOL WATER</span>
+                </div>
+            </a>
+
+            <!-- Aligned Corporate Dashboard Navigation -->
+            <ul class="nav-dashboard-menu" id="navLinks">
+                <li><a href="index.html"><i class="fa-solid fa-house"></i> <span data-i18n="navHome">Home</span></a></li>
+                <li><a href="products.html" class="active"><i class="fa-solid fa-bottle-water"></i> <span data-i18n="navProducts">Water Cans</span></a></li>
+                <li><a href="subscription.html"><i class="fa-solid fa-calendar-check"></i> <span data-i18n="navSub">Doorstep Pass</span></a></li>
+                <li><a href="purity.html"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="navPurity">Purity Promise</span></a></li>
+                <li><a href="events.html"><i class="fa-solid fa-champagne-glasses"></i> <span data-i18n="navEvents">Functions</span></a></li>
+                <li><a href="gallery.html"><i class="fa-solid fa-images"></i> <span data-i18n="navGallery">Fleet & Stock</span></a></li>
+                <li><a href="contact.html"><i class="fa-solid fa-address-card"></i> <span data-i18n="navContact">Contact</span></a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="cart-btn" id="cartToggleBtn" aria-label="View Basket">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <a href="https://wa.me/919490103736?text=Hello%20Saisharanya%20Cool%20Water,%20I%20want%20to%20place%20an%20order" target="_blank" class="btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> <span data-i18n="waBtn">WhatsApp Order</span>
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Banner Header -->
+    <section class="page-banner-header">
+        <div class="container page-banner-content">
+            <span class="page-banner-badge"><i class="fa-solid fa-store"></i> <span data-i18n="prodSub">OUR PRODUCT CATALOG</span></span>
+            <h1 class="page-banner-title" data-i18n="prodTitle">Hygienic RO Water & Insulated Chilled Cans</h1>
+            <p class="page-banner-desc" data-i18n="prodDesc">Choose from our premium 20 Litre normal RO jars or heavy-duty insulated chilled water cans for long-lasting freshness.</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-grid">
+                <!-- Product Card 1: 20L Normal RO Water Jar -->
+                <div class="product-card">
+                    <div class="product-tag normal-tag" data-i18n="p1Tag">Normal Temperature RO</div>
+                    <div class="product-img-wrapper">
+                        <img src="./assets/normal_water_jar_1782749952110.png" alt="20L Normal RO Water Jar" class="product-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="product-visual normal-visual" style="display:none;">
+                            <i class="fa-solid fa-jar"></i>
+                            <span class="vol-badge">20 Litres</span>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-name" data-i18n="p1Name">20 Litre Normal RO Mineral Water Jar</h3>
+                        <p class="product-desc" data-i18n="p1Desc">Pure, mineral-rich drinking water processed via multi-stage RO purification. Ideal for daily drinking at homes & offices.</p>
+                        
+                        <div class="product-features-list">
+                            <span><i class="fa-solid fa-check"></i> <span data-i18n="p1F1">Hygienically Sealed Blue Jar</span></span>
+                            <span><i class="fa-solid fa-check"></i> <span data-i18n="p1F2">Balanced Mineral & TDS Levels</span></span>
+                            <span><i class="fa-solid fa-check"></i> <span data-i18n="p1F3">Standard Dispenser Compatible</span></span>
+                        </div>
+
+                        <div class="product-bottom-box">
+                            <div class="product-price-row">
+                                <div class="price-box">
+                                    <span class="currency">₹</span><span class="price">15</span>
+                                    <span class="per-unit" data-i18n="perJar">/ per jar</span>
+                                </div>
+                                <div class="qty-selector">
+                                    <button class="qty-btn minus" onclick="updateQty('p1', -1)" aria-label="Decrease">-</button>
+                                    <span id="qty-p1" class="qty-val">1</span>
+                                    <button class="qty-btn plus" onclick="updateQty('p1', 1)" aria-label="Increase">+</button>
+                                </div>
+                            </div>
+
+                            <button class="add-to-cart-btn" onclick="addToCart('20L Normal RO Mineral Water Jar', 15, 'p1')">
+                                <i class="fa-solid fa-cart-shopping"></i> <span data-i18n="addBtn">Add to Order</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2: 16L Insulated Cool Water Can -->
+                <div class="product-card featured-product">
+                    <div class="product-tag cool-tag"><i class="fa-solid fa-snowflake"></i> <span data-i18n="p2Tag">Chilled Cool Can</span></div>
+                    <div class="product-img-wrapper">
+                        <img src="./assets/cool_water_can_1782749966320.png" alt="16L Insulated Cool Can" class="product-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="product-visual cool-visual" style="display:none;">
+                            <i class="fa-solid fa-faucet"></i>
+                            <span class="vol-badge cool-vol">16 Litres</span>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-name" data-i18n="p2Name">16 Litre Insulated Cool Water Can</h3>
+                        <p class="product-desc" data-i18n="p2Desc">Heavy-duty double-wall insulated container packed with crisp chilled RO water and built-in sturdy dispenser tap.</p>
+                        
+                        <div class="product-features-list">
+                            <span><i class="fa-solid fa-check"></i> <span data-i18n="p2F1">High Insulation (Stays Cold 24 Hrs)</span></span>
+                            <span><i class="fa-solid fa-check"></i> <span data-i18n="p2F2">Built-in Leakproof Tap</span></span>
+                            <span><i class="fa-solid fa-check"></i> <span data-i18n="p2F3">Easy Carry Sturdy Handle</span></span>
+                        </div>
+
+                        <div class="product-bottom-box">
+                            <div class="product-price-row">
+                                <div class="price-box">
+                                    <span class="currency">₹</span><span class="price">40</span>
+                                    <span class="per-unit" data-i18n="perCan">/ per can</span>
+                                </div>
+                                <div class="qty-selector">
+                                    <button class="qty-btn minus" onclick="updateQty('p2', -1)" aria-label="Decrease">-</button>
+                                    <span id="qty-p2" class="qty-val">1</span>
+                                    <button class="qty-btn plus" onclick="updateQty('p2', 1)" aria-label="Increase">+</button>
+                                </div>
+                            </div>
+
+                            <button class="add-to-cart-btn btn-cool" onclick="addToCart('16L Insulated Cool Water Can', 40, 'p2')">
+                                <i class="fa-solid fa-cart-shopping"></i> <span data-i18n="addBtn">Add to Order</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3: 18L Heavy-Duty Chilled Cool Water Can -->
+                <div class="product-card">
+                    <div class="product-tag cool-tag"><i class="fa-solid fa-fire-burner"></i> <span data-i18n="p3Tag">Heavy-Duty Bulk Cool</span></div>
+                    <div class="product-img-wrapper">
+                        <img src="./assets/media__1782750165398.jpg" alt="18L Heavy-Duty Cool Can" class="product-img real-img-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="product-visual cool-heavy-visual" style="display:none;">
+                            <i class="fa-solid fa-whiskey-glass"></i>
+                            <span class="vol-badge heavy-vol">18 Litres</span>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-name" data-i18n="p3Name">18 Litre Heavy-Duty Chilled Cool Can</h3>
+                        <p class="product-desc" data-i18n="p3Desc">Our largest capacity premium insulated cool water can. Specially formulated for high-volume requirements, long functions & shops.</p>
+                        
+                        <div class="product-features-list">
+                            <span><i class="fa-solid fa-check"></i> <span data-i18n="p3F1">Max 18L Volume Capacity</span></span>
+                            <span><i class="fa-solid fa-check"></i> <span data-i18n="p3F2">Premium Tough Thermal Shell</span></span>
+                            <span><i class="fa-solid fa-check"></i> <span data-i18n="p3F3">Instant Tap Dispensing</span></span>
+                        </div>
+
+                        <div class="product-bottom-box">
+                            <div class="product-price-row">
+                                <div class="price-box">
+                                    <span class="currency">₹</span><span class="price">40</span>
+                                    <span class="per-unit" data-i18n="perCan">/ per can</span>
+                                </div>
+                                <div class="qty-selector">
+                                    <button class="qty-btn minus" onclick="updateQty('p3', -1)" aria-label="Decrease">-</button>
+                                    <span id="qty-p3" class="qty-val">1</span>
+                                    <button class="qty-btn plus" onclick="updateQty('p3', 1)" aria-label="Increase">+</button>
+                                </div>
+                            </div>
+
+                            <button class="add-to-cart-btn btn-cool" onclick="addToCart('18L Heavy-Duty Chilled Cool Can', 40, 'p3')">
+                                <i class="fa-solid fa-cart-shopping"></i> <span data-i18n="addBtn">Add to Order</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Address Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col brand-col">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-faucet-drip"></i>
+                    <div>
+                        <h3>SAISHARANYA</h3>
+                        <span>RO & COOL WATER</span>
+                    </div>
+                </div>
+                <p class="footer-about-text" data-i18n="footAbout">
+                    Providing 100% purified mineral RO drinking water and icy chilled insulated water cans for households, commercial shops, offices, and auspicious events in Kalwakurthy.
+                </p>
+                <div class="brand-highlight-footer">
+                    <strong data-i18n="footBrandTag">Saisharanya RO & Cool Water - Balaram Nagar, Kalwakurthy</strong>
+                </div>
+            </div>
+
+            <div class="footer-col links-col">
+                <h4 data-i18n="footLinksTitle">Quick Links</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="navHome">Home</span></a></li>
+                    <li><a href="products.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="navProducts">Water Cans Catalog</span></a></li>
+                    <li><a href="subscription.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="navSub">Doorstep Pass</span></a></li>
+                    <li><a href="purity.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="navPurity">Purity Promise</span></a></li>
+                    <li><a href="events.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="navEvents">Bulk Event Supply</span></a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-col">
+                <h4 data-i18n="footContactTitle">Contact & Business Details</h4>
+                <ul class="contact-list">
+                    <li>
+                        <i class="fa-solid fa-user-tie"></i>
+                        <div>
+                            <small data-i18n="proprietorLabel">Proprietor</small>
+                            <strong data-i18n="proprietorFull">Rajashekhar (Appa)</strong>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <small data-i18n="footPhoneLabel">Phone & WhatsApp Orders</small>
+                            <a href="tel:9490103736"><strong>+91 9490103736</strong></a>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <small data-i18n="footLocLabel">Location Address</small>
+                            <strong data-i18n="footLocVal">Balaram Nagar, Kalwakurthy, Telangana 509324</strong>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <small data-i18n="footHoursLabel">Working Hours</small>
+                            <strong data-i18n="footHoursVal">Monday - Sunday: 6:00 AM - 9:00 PM</strong>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container bottom-flex">
+                <p>&copy; 2026 Saisharanya RO & Cool Water. All Rights Reserved.</p>
+                <div class="footer-badges">
+                    <span><i class="fa-solid fa-circle-check"></i> <span data-i18n="footPureTag">100% Pure RO Mineral Water</span></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Order Basket Modal Overlay -->
+    <div class="cart-modal-overlay" id="cartModal">
+        <div class="cart-modal">
+            <div class="cart-modal-header">
+                <h3><i class="fa-solid fa-basket-shopping"></i> <span data-i18n="cartTitle">Your Water Order Summary</span></h3>
+                <button class="close-modal-btn" id="closeCartBtn" aria-label="Close">&times;</button>
+            </div>
+            <div class="cart-modal-body" id="cartItemsContainer">
+                <p class="empty-cart-msg" data-i18n="cartEmpty">Your basket is empty. Please add water cans from the catalog!</p>
+            </div>
+            <div class="cart-modal-footer" id="cartFooter" style="display:none;">
+                <div class="cart-total-row">
+                    <span data-i18n="cartTotalLabel">Total Amount:</span>
+                    <strong id="cartTotalAmount">₹0</strong>
+                </div>
+                
+                <div class="delivery-details-form">
+                    <input type="text" id="custName" placeholder="Your Full Name*" required>
+                    <input type="text" id="custAddress" placeholder="Delivery Address / Landmark in Kalwakurthy*" required>
+                    <input type="tel" id="custPhone" placeholder="Your Phone Number (for delivery contact)*" required>
+                </div>
+
+                <button class="btn-whatsapp-checkout" onclick="checkoutWhatsApp()">
+                    <i class="fa-brands fa-whatsapp"></i> <span data-i18n="cartCheckoutBtn">Confirm Order on WhatsApp (+91 9490103736)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Quick Call Button -->
+    <a href="tel:9490103736" class="floating-call-btn" title="Call 9490103736 Now" aria-label="Call Now">
+        <i class="fa-solid fa-phone-volume"></i>
+    </a>
+
+    <script src="app.js"></script>
+</body>
+</html>
