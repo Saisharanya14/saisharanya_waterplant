@@ -2,6 +2,32 @@
 
 // Persistent Cart & State Management
 let cart = JSON.parse(localStorage.getItem('saisharanya_cart')) || [];
+
+// Determine unit price based on product and quantity
+function getPrice(productId, qty) {
+    // Pricing rules for normal RO water (product p1)
+    if (productId === 'p1') {
+        if (qty < 2) {
+            return 30; // quantity 1
+        } else if (qty <= 3) {
+            return 20; // quantity 2-3
+        } else if (qty > 10) {
+            return 15; // bulk discount
+        } else {
+            return 20; // default price for 4-10
+        }
+    }
+    // Pricing rules for insulated cool cans (product p2)
+    if (productId === 'p2') {
+        if (qty <= 6) {
+            return 50; // up to 6 bottles
+        } else {
+            return 40; // above 6 bottles
+        }
+    }
+    // For other products, use their base price (passed in addToCart)
+    return null; // indicates use provided price
+}
 const qtyTracker = {
     p1: 1,
     p2: 1,
@@ -64,7 +90,7 @@ const translations = {
         perCan: "/ per can",
         addBtn: "Add to Order",
         p2Tag: "Chilled Cool Can",
-        p2Name: "16 Litre Insulated Cool Water Can",
+        p2Name: "18 Litre Insulated Cool Water Can",
         p2Desc: "Heavy-duty double-wall insulated container packed with crisp chilled RO water and built-in sturdy dispenser tap.",
         p2F1: "High Insulation (Stays Cold 24 Hrs)",
         p2F2: "Built-in Leakproof Tap",
@@ -181,7 +207,7 @@ const translations = {
         perCan: "/ క్యాన్‌కు",
         addBtn: "ఆర్డర్‌కు జోడించు",
         p2Tag: "ఐస్ కూల్ క్యాన్",
-        p2Name: "16 లీటర్ల ఇన్సులేటెడ్ కూల్ వాటర్ క్యాన్",
+        p2Name: "18 లీటర్ల ఇన్సులేటెడ్ కూల్ వాటర్ క్యాన్",
         p2Desc: "24 గంటల పాటు వాటర్ ఐస్ కూల్‌గా ఉంచే డబుల్ వాల్ ఇన్సులేటెడ్ క్యాన్ విత్ బిల్ట్-ఇన్ ట్యాప్.",
         p2F1: "24 గంటలు చల్లగా ఉంచే ఇన్సులేషన్",
         p2F2: "లీక్‌ప్రూఫ్ క్వాలిటీ ట్యాప్",
@@ -301,6 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (cartToggleBtn && cartModal) {
         cartToggleBtn.addEventListener('click', () => cartModal.classList.add('active'));
+        initDynamicPrices();
     }
     if (closeCartBtn && cartModal) {
         closeCartBtn.addEventListener('click', () => cartModal.classList.remove('active'));
@@ -331,6 +358,17 @@ function updateQty(productId, delta) {
         const qtyEl = document.getElementById(`qty-${productId}`);
         if (qtyEl) {
             qtyEl.textContent = qtyTracker[productId];
+            // Update displayed price based on quantity
+            const priceEl = document.getElementById(`price-${productId}`);
+            const dynamicSpan = document.getElementById(`price-${productId}-display`);
+            if (priceEl) {
+                const priceVal = getPrice(productId, qtyTracker[productId]);
+                const displayVal = priceVal !== null ? priceVal : '';
+                priceEl.textContent = displayVal;
+                if (dynamicSpan) {
+                    dynamicSpan.textContent = displayVal;
+                }
+            }
         }
     }
 }
@@ -338,14 +376,25 @@ function updateQty(productId, delta) {
 // Add to Order Basket
 function addToCart(productName, price, productId) {
     const qty = qtyTracker[productId] || 1;
+    // Determine unit price using dynamic pricing rules if applicable
+    const dynamicPrice = getPrice(productId, qty);
+    console.log('Add to cart:', productName, 'qty', qty, 'dynamicPrice', dynamicPrice, 'base price', price);
+    const unitPrice = dynamicPrice !== null ? dynamicPrice : price;
     
     const existingItem = cart.find(item => item.name === productName);
     if (existingItem) {
         existingItem.qty += qty;
+        // Update price based on total quantity after addition
+        const totalQty = existingItem.qty;
+        console.log('Existing item', productName, 'new total qty', totalQty);
+        const newDynamicPrice = getPrice(productId, totalQty);
+        if (newDynamicPrice !== null) {
+            console.log('Updated price for', productName, 'to', existingItem.price);
+        }
     } else {
         cart.push({
             name: productName,
-            price: price,
+            price: unitPrice,
             qty: qty
         });
     }
@@ -362,14 +411,25 @@ function addToCart(productName, price, productId) {
     if (cartModal) cartModal.classList.add('active');
 }
 
-// Render Cart Modal Contents
-function renderCart() {
+function initDynamicPrices() {
+    // Initialize dynamic price displays for each product based on default qty (1)
+    Object.keys(qtyTracker).forEach(productId => {
+        const price = getPrice(productId, qtyTracker[productId]);
+        const priceSpan = document.getElementById(`price-${productId}-display`);
+        const priceEl = document.getElementById(`price-${productId}`);
+        if (price !== null) {
+            if (priceSpan) priceSpan.textContent = price;
+            if (priceEl) priceEl.textContent = price;
+        }
+    });
+}
+
     const cartCountEl = document.getElementById('cartCount');
     const cartItemsContainer = document.getElementById('cartItemsContainer');
     const cartFooter = document.getElementById('cartFooter');
     const cartTotalAmount = document.getElementById('cartTotalAmount');
 
-    if (!cartCountEl || !cartItemsContainer || !cartFooter || !cartTotalAmount) return;
+    function renderCart() {
 
     let totalItems = 0;
     let totalPrice = 0;
@@ -432,11 +492,18 @@ function handlePincodeCheck() {
     }
 
     // Kalwakurthy service area check (town & 5km radius)
-    statusEl.className = 'delivery-status-msg active-success';
+    // Reset to neutral class
+    statusEl.className = 'delivery-status-msg';
     if (input.includes('kalwakurthy') || input.includes('balaram') || input.includes('509324') || input.includes('town') || input.includes('station')) {
-        statusEl.innerHTML = currentLang === 'te' ? '<i class="fa-solid fa-circle-check"></i> కల్వకుర్తి టౌన్ వ్యాప్తంగా ఉచిత డోర్‌స్టెప్ డెలివరీ లభించును!' : '<i class="fa-solid fa-circle-check"></i> Express Doorstep Supply Available in Kalwakurthy Town!';
+        statusEl.innerHTML = currentLang === 'te' ?
+            '<i class="fa-solid fa-circle-check"></i> కల్వకుర్తి టౌన్ వ్యాప్తంగా ఉచిత డోర్‌స్టెప్ డెలివరీ లభించును!' :
+            '<i class="fa-solid fa-circle-check"></i> Express Doorstep Supply Available in Kalwakurthy Town!';
+        statusEl.style.color = '#28a745';
     } else {
-        statusEl.innerHTML = currentLang === 'te' ? `<i class="fa-solid fa-truck-fast"></i> అవును! మేము ${input} (కల్వకుర్తి బయట 5km పరిధి వరకు) స్వల్ప ఛార్జీలతో డెలివరీ చేస్తాము. 9490103736 కు కాల్ చేయండి!` : `<i class="fa-solid fa-truck-fast"></i> Yes! We deliver to ${input} (up to 5km outside Kalwakurthy with nominal extra delivery charges). Call 9490103736!`;
+        statusEl.innerHTML = currentLang === 'te' ?
+            '<i class="fa-solid fa-circle-xmark"></i> మా సేవలు కల్వకుర్తి టౌన్ మరియు సమీప 5km పరిధిలో మాత్రమే లభ్యపడతాయి.' :
+            '<i class="fa-solid fa-circle-xmark"></i> Delivery is available only in Kalwakurthy town and its 5km radius.';
+        statusEl.style.color = '#ef4444';
     }
     statusEl.style.display = 'block';
 }

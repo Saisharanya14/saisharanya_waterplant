@@ -54,7 +54,7 @@
             <ul class="nav-dashboard-menu" id="navLinks">
                 <li><a href="index.html"><i class="fa-solid fa-house"></i> <span data-i18n="navHome">Home</span></a></li>
                 <li><a href="products.html" class="active"><i class="fa-solid fa-bottle-water"></i> <span data-i18n="navProducts">Water Cans</span></a></li>
-                <li><a href="subscription.html"><i class="fa-solid fa-calendar-check"></i> <span data-i18n="navSub">Doorstep Pass</span></a></li>
+
                 <li><a href="purity.html"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="navPurity">Purity Promise</span></a></li>
                 <li><a href="events.html"><i class="fa-solid fa-champagne-glasses"></i> <span data-i18n="navEvents">Functions</span></a></li>
                 <li><a href="gallery.html"><i class="fa-solid fa-images"></i> <span data-i18n="navGallery">Fleet & Stock</span></a></li>
@@ -100,47 +100,50 @@
                         </div>
                     </div>
                     <div class="product-details">
-                        <h3 class="product-name" data-i18n="p1Name">20 Litre Normal RO Mineral Water Jar</h3>
-                        <p class="product-desc" data-i18n="p1Desc">Pure, mineral-rich drinking water processed via multi-stage RO purification. Ideal for daily drinking at homes & offices.</p>
-                        
-                        <div class="product-features-list">
-                            <span><i class="fa-solid fa-check"></i> <span data-i18n="p1F1">Hygienically Sealed Blue Jar</span></span>
-                            <span><i class="fa-solid fa-check"></i> <span data-i18n="p1F2">Balanced Mineral & TDS Levels</span></span>
-                            <span><i class="fa-solid fa-check"></i> <span data-i18n="p1F3">Standard Dispenser Compatible</span></span>
-                        </div>
-
-                        <div class="product-bottom-box">
-                            <div class="product-price-row">
+                         <h3 class="product-name" data-i18n="p1Name">20 Litre Normal RO Mineral Water Jar</h3>
+                         <p class="product-desc" data-i18n="p1Desc">Pure, mineral-rich drinking water processed via multi-stage RO purification. Ideal for daily drinking at homes & offices.</p>
+                         <div class="product-features-list">
+                             <span><i class="fa-solid fa-check"></i> <span data-i18n="p1F1">Hygienically Sealed Blue Jar</span></span>
+                             <span><i class="fa-solid fa-check"></i> <span data-i18n="p1F2">Balanced Mineral &amp; TDS Levels</span></span>
+                             <span><i class="fa-solid fa-check"></i> <span data-i18n="p1F3">Standard Dispenser Compatible</span></span>
+                         </div>
+                         <ul class="price-tier-list" style="margin-top:8px; list-style-type:disc; padding-left:20px; font-size:0.9rem; color:#555;">
+                             <li>₹30 each for quantity 1</li>
+                             <li>₹20 each for quantities 2‑3</li>
+                             <li>₹15 each for quantities above 10</li>
+                         </ul>
+                         <div class="product-bottom-box">
+                             <div class="product-price-row">
                                 <div class="price-box">
-                                    <span class="currency">₹</span><span class="price">15</span>
-                                    <span class="per-unit" data-i18n="perJar">/ per jar</span>
-                                </div>
-                                <div class="qty-selector">
-                                    <button class="qty-btn minus" onclick="updateQty('p1', -1)" aria-label="Decrease">-</button>
-                                    <span id="qty-p1" class="qty-val">1</span>
-                                    <button class="qty-btn plus" onclick="updateQty('p1', 1)" aria-label="Increase">+</button>
-                                </div>
-                            </div>
-
-                            <button class="add-to-cart-btn" onclick="addToCart('20L Normal RO Mineral Water Jar', 15, 'p1')">
-                                <i class="fa-solid fa-cart-shopping"></i> <span data-i18n="addBtn">Add to Order</span>
-                            </button>
-                        </div>
+                                     <span class="currency">₹</span><span class="price" id="price-p1"></span>
+                                     <span class="per-unit" data-i18n="perJar">/ per jar</span>
+                                     <span id="price-p1-display" style="display:none;"></span>
+                                 </div>
+                                 <div class="qty-selector">
+                                     <button class="qty-btn minus" onclick="updateQty('p1', -1)" aria-label="Decrease">-</button>
+                                     <span id="qty-p1" class="qty-val">1</span>
+                                     <button class="qty-btn plus" onclick="updateQty('p1', 1)" aria-label="Increase">+</button>
+                                 </div>
+                             </div>
+                             <button class="add-to-cart-btn" onclick="addToCart('20L Normal RO Mineral Water Jar', 15, 'p1')">
+                                 <i class="fa-solid fa-cart-shopping"></i> <span data-i18n="addBtn">Add to Order</span>
+                             </button>
+                         </div>
                     </div>
                 </div>
 
-                <!-- Product Card 2: 16L Insulated Cool Water Can -->
+                <!-- Product Card 2: 18L Insulated Cool Water Can -->
                 <div class="product-card featured-product">
                     <div class="product-tag cool-tag"><i class="fa-solid fa-snowflake"></i> <span data-i18n="p2Tag">Chilled Cool Can</span></div>
                     <div class="product-img-wrapper">
-                        <img src="./assets/cool_water_can_1782749966320.png" alt="16L Insulated Cool Can" class="product-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <img src="./assets/cool_water_can_1782749966320.png" alt="18L Insulated Cool Can" class="product-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="product-visual cool-visual" style="display:none;">
                             <i class="fa-solid fa-faucet"></i>
-                            <span class="vol-badge cool-vol">16 Litres</span>
+                            <span class="vol-badge cool-vol">18 Litres</span>
                         </div>
                     </div>
                     <div class="product-details">
-                        <h3 class="product-name" data-i18n="p2Name">16 Litre Insulated Cool Water Can</h3>
+                        <h3 class="product-name" data-i18n="p2Name">18 Litre Insulated Cool Water Can</h3>
                         <p class="product-desc" data-i18n="p2Desc">Heavy-duty double-wall insulated container packed with crisp chilled RO water and built-in sturdy dispenser tap.</p>
                         
                         <div class="product-features-list">
@@ -148,13 +151,18 @@
                             <span><i class="fa-solid fa-check"></i> <span data-i18n="p2F2">Built-in Leakproof Tap</span></span>
                             <span><i class="fa-solid fa-check"></i> <span data-i18n="p2F3">Easy Carry Sturdy Handle</span></span>
                         </div>
+                        <ul class="price-tier-list" style="margin-top:8px; list-style-type:disc; padding-left:20px; font-size:0.9rem; color:#555;">
+                            <li>₹50 each for quantities up to 6</li>
+                            <li>₹40 each for quantities above 6</li>
+                        </ul>
+                        <div class="dynamic-price" style="margin-top:4px; font-weight:600; color:#028090;" id="dynamic-price-p2">Price: ₹<span id="price-p2-display"></span> per can</div>
 
                         <div class="product-bottom-box">
                             <div class="product-price-row">
-                                <div class="price-box">
-                                    <span class="currency">₹</span><span class="price">40</span>
-                                    <span class="per-unit" data-i18n="perCan">/ per can</span>
-                                </div>
+                                 <div class="price-box">
+                                     <span class="currency">₹</span><span class="price" id="price-p2"></span>
+                                     <span class="per-unit" data-i18n="perCan">/ per can</span>
+                                 </div>
                                 <div class="qty-selector">
                                     <button class="qty-btn minus" onclick="updateQty('p2', -1)" aria-label="Decrease">-</button>
                                     <span id="qty-p2" class="qty-val">1</span>
@@ -162,7 +170,7 @@
                                 </div>
                             </div>
 
-                            <button class="add-to-cart-btn btn-cool" onclick="addToCart('16L Insulated Cool Water Can', 40, 'p2')">
+                            <button class="add-to-cart-btn btn-cool" onclick="addToCart('18 Litre Insulated Cool Water Can', 40, 'p2')">
                                 <i class="fa-solid fa-cart-shopping"></i> <span data-i18n="addBtn">Add to Order</span>
                             </button>
                         </div>
@@ -236,7 +244,6 @@
                 <ul>
                     <li><a href="index.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="navHome">Home</span></a></li>
                     <li><a href="products.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="navProducts">Water Cans Catalog</span></a></li>
-                    <li><a href="subscription.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="navSub">Doorstep Pass</span></a></li>
                     <li><a href="purity.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="navPurity">Purity Promise</span></a></li>
                     <li><a href="events.html"><i class="fa-solid fa-angle-right"></i> <span data-i18n="navEvents">Bulk Event Supply</span></a></li>
                 </ul>
