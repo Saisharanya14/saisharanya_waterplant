@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Water Cans Catalog | Saisharanya RO & Cool Water</title>
-    <meta name="description" content="Order 20L Normal RO Mineral Water Jars and 16L/18L Insulated Chilled Cool Cans in Kalwakurthy. Call 9490103736.">
+    <meta name="description" content="Order 20L Normal RO Mineral Water Jars and 18L Insulated Chilled Cool Cans in Kalwakurthy. Call 9490103736.">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@
                 <div class="top-badges">
                     <span class="badge-pill"><i class="fa-solid fa-droplet"></i> <span data-i18n="badgeRo">10-Stage RO Purified</span></span>
                     <span class="badge-pill"><i class="fa-solid fa-snowflake"></i> <span data-i18n="badgeCool">Icy Chilled Water</span></span>
-                    <span class="badge-pill"><i class="fa-solid fa-truck-ramp-box"></i> <span data-i18n="badge5km">Supply up to 5km Out of Town</span></span>
+                    <span class="badge-pill"><i class="fa-solid fa-truck-ramp-box"></i> <span data-i18n="badge1km">Supply up to 1km Out of Town</span></span>
                 </div>
                 <!-- Language Switcher Pill -->
                 <div class="lang-switcher-pill">
@@ -88,6 +88,11 @@
     <!-- Products Section -->
     <section class="products-section">
         <div class="container">
+            <div class="return-alert-banner">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span data-i18n="returnNoticeBanner">* Important Notice: All empty water bottles, jars, and cool cans must be returned after use.</span>
+            </div>
+
             <div class="products-grid">
                 <!-- Product Card 1: 20L Normal RO Water Jar -->
                 <div class="product-card">
@@ -102,22 +107,31 @@
                     <div class="product-details">
                          <h3 class="product-name" data-i18n="p1Name">20 Litre Normal RO Mineral Water Jar</h3>
                          <p class="product-desc" data-i18n="p1Desc">Pure, mineral-rich drinking water processed via multi-stage RO purification. Ideal for daily drinking at homes & offices.</p>
+                         
                          <div class="product-features-list">
                              <span><i class="fa-solid fa-check"></i> <span data-i18n="p1F1">Hygienically Sealed Blue Jar</span></span>
                              <span><i class="fa-solid fa-check"></i> <span data-i18n="p1F2">Balanced Mineral &amp; TDS Levels</span></span>
                              <span><i class="fa-solid fa-check"></i> <span data-i18n="p1F3">Standard Dispenser Compatible</span></span>
                          </div>
-                         <ul class="price-tier-list" style="margin-top:8px; list-style-type:disc; padding-left:20px; font-size:0.9rem; color:#555;">
-                             <li>₹30 each for quantity 1</li>
-                             <li>₹20 each for quantities 2‑3</li>
-                             <li>₹15 each for quantities above 10</li>
-                         </ul>
+                         
+                         <div class="tier-pricing-box">
+                             <div class="tier-pricing-title"><i class="fa-solid fa-tags"></i> <span data-i18n="tierTitle">Volume Discounts:</span></div>
+                             <ul class="price-tier-list">
+                                 <li><span data-i18n="p1T1">₹30 each for quantity 1</span></li>
+                                 <li><span data-i18n="p1T2">₹20 each for quantities 2–10</span></li>
+                                 <li><span data-i18n="p1T3">₹15 each for quantities above 10 (Bulk Discount)</span></li>
+                             </ul>
+                         </div>
+
+                         <div class="return-notice-badge">
+                             <i class="fa-solid fa-rotate-left"></i> <span data-i18n="p1ReturnNotice">* Bottles will be taken back immediately after pouring the water</span>
+                         </div>
+
                          <div class="product-bottom-box">
                              <div class="product-price-row">
-                                <div class="price-box">
-                                     <span class="currency">₹</span><span class="price" id="price-p1"></span>
-                                     <span class="per-unit" data-i18n="perJar">/ per jar</span>
-                                     <span id="price-p1-display" style="display:none;"></span>
+                                 <div class="price-box">
+                                      <span class="currency">₹</span><span class="price" id="price-p1">30</span>
+                                      <span class="per-unit" data-i18n="perJar">/ per jar</span>
                                  </div>
                                  <div class="qty-selector">
                                      <button class="qty-btn minus" onclick="updateQty('p1', -1)" aria-label="Decrease">-</button>
@@ -125,7 +139,7 @@
                                      <button class="qty-btn plus" onclick="updateQty('p1', 1)" aria-label="Increase">+</button>
                                  </div>
                              </div>
-                             <button class="add-to-cart-btn" onclick="addToCart('20L Normal RO Mineral Water Jar', 15, 'p1')">
+                             <button class="add-to-cart-btn" onclick="addToCart('20L Normal RO Mineral Water Jar', 30, 'p1')">
                                  <i class="fa-solid fa-cart-shopping"></i> <span data-i18n="addBtn">Add to Order</span>
                              </button>
                          </div>
@@ -136,7 +150,7 @@
                 <div class="product-card featured-product">
                     <div class="product-tag cool-tag"><i class="fa-solid fa-snowflake"></i> <span data-i18n="p2Tag">Chilled Cool Can</span></div>
                     <div class="product-img-wrapper">
-                        <img src="./assets/cool_water_can_1782749966320.png" alt="18L Insulated Cool Can" class="product-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <img src="./assets/cool_water_can_18l_real.jpg" alt="18L Insulated Cool Can" class="product-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         <div class="product-visual cool-visual" style="display:none;">
                             <i class="fa-solid fa-faucet"></i>
                             <span class="vol-badge cool-vol">18 Litres</span>
@@ -151,16 +165,23 @@
                             <span><i class="fa-solid fa-check"></i> <span data-i18n="p2F2">Built-in Leakproof Tap</span></span>
                             <span><i class="fa-solid fa-check"></i> <span data-i18n="p2F3">Easy Carry Sturdy Handle</span></span>
                         </div>
-                        <ul class="price-tier-list" style="margin-top:8px; list-style-type:disc; padding-left:20px; font-size:0.9rem; color:#555;">
-                            <li>₹50 each for quantities up to 6</li>
-                            <li>₹40 each for quantities above 6</li>
-                        </ul>
-                        <div class="dynamic-price" style="margin-top:4px; font-weight:600; color:#028090;" id="dynamic-price-p2">Price: ₹<span id="price-p2-display"></span> per can</div>
+                        
+                        <div class="tier-pricing-box">
+                            <div class="tier-pricing-title"><i class="fa-solid fa-tags"></i> <span data-i18n="tierTitle">Volume Discounts:</span></div>
+                            <ul class="price-tier-list">
+                                <li><span data-i18n="p2T1">₹50 each for regular orders (up to 20 cans)</span></li>
+                                <li><span data-i18n="p2T2">₹40 each for bulk quantities (above 20 cans)</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="return-notice-badge">
+                            <i class="fa-solid fa-rotate-left"></i> <span data-i18n="p2ReturnNotice">* Cool cans must be returned after use within 1 day</span>
+                        </div>
 
                         <div class="product-bottom-box">
                             <div class="product-price-row">
                                  <div class="price-box">
-                                     <span class="currency">₹</span><span class="price" id="price-p2"></span>
+                                     <span class="currency">₹</span><span class="price" id="price-p2">50</span>
                                      <span class="per-unit" data-i18n="perCan">/ per can</span>
                                  </div>
                                 <div class="qty-selector">
@@ -170,47 +191,7 @@
                                 </div>
                             </div>
 
-                            <button class="add-to-cart-btn btn-cool" onclick="addToCart('18 Litre Insulated Cool Water Can', 40, 'p2')">
-                                <i class="fa-solid fa-cart-shopping"></i> <span data-i18n="addBtn">Add to Order</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product Card 3: 18L Heavy-Duty Chilled Cool Water Can -->
-                <div class="product-card">
-                    <div class="product-tag cool-tag"><i class="fa-solid fa-fire-burner"></i> <span data-i18n="p3Tag">Heavy-Duty Bulk Cool</span></div>
-                    <div class="product-img-wrapper">
-                        <img src="./assets/media__1782750165398.jpg" alt="18L Heavy-Duty Cool Can" class="product-img real-img-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <div class="product-visual cool-heavy-visual" style="display:none;">
-                            <i class="fa-solid fa-whiskey-glass"></i>
-                            <span class="vol-badge heavy-vol">18 Litres</span>
-                        </div>
-                    </div>
-                    <div class="product-details">
-                        <h3 class="product-name" data-i18n="p3Name">18 Litre Heavy-Duty Chilled Cool Can</h3>
-                        <p class="product-desc" data-i18n="p3Desc">Our largest capacity premium insulated cool water can. Specially formulated for high-volume requirements, long functions & shops.</p>
-                        
-                        <div class="product-features-list">
-                            <span><i class="fa-solid fa-check"></i> <span data-i18n="p3F1">Max 18L Volume Capacity</span></span>
-                            <span><i class="fa-solid fa-check"></i> <span data-i18n="p3F2">Premium Tough Thermal Shell</span></span>
-                            <span><i class="fa-solid fa-check"></i> <span data-i18n="p3F3">Instant Tap Dispensing</span></span>
-                        </div>
-
-                        <div class="product-bottom-box">
-                            <div class="product-price-row">
-                                <div class="price-box">
-                                    <span class="currency">₹</span><span class="price">40</span>
-                                    <span class="per-unit" data-i18n="perCan">/ per can</span>
-                                </div>
-                                <div class="qty-selector">
-                                    <button class="qty-btn minus" onclick="updateQty('p3', -1)" aria-label="Decrease">-</button>
-                                    <span id="qty-p3" class="qty-val">1</span>
-                                    <button class="qty-btn plus" onclick="updateQty('p3', 1)" aria-label="Increase">+</button>
-                                </div>
-                            </div>
-
-                            <button class="add-to-cart-btn btn-cool" onclick="addToCart('18L Heavy-Duty Chilled Cool Can', 40, 'p3')">
+                            <button class="add-to-cart-btn btn-cool" onclick="addToCart('18 Litre Insulated Cool Water Can', 50, 'p2')">
                                 <i class="fa-solid fa-cart-shopping"></i> <span data-i18n="addBtn">Add to Order</span>
                             </button>
                         </div>

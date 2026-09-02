@@ -8,30 +8,38 @@ function getPrice(productId, qty) {
     // Pricing rules for normal RO water (product p1)
     if (productId === 'p1') {
         if (qty < 2) {
-            return 30; // quantity 1
-        } else if (qty <= 3) {
-            return 20; // quantity 2-3
-        } else if (qty > 10) {
-            return 15; // bulk discount
+            return 30; // 1 jar = ₹30
+        } else if (qty <= 10) {
+            return 20; // 2 to 10 jars = ₹20 each
         } else {
-            return 20; // default price for 4-10
+            return 15; // above 10 jars = ₹15 each
         }
     }
     // Pricing rules for insulated cool cans (product p2)
     if (productId === 'p2') {
-        if (qty <= 6) {
-            return 50; // up to 6 bottles
+        if (qty <= 20) {
+            return 50; // regular price for up to 20 cans = ₹50 each
         } else {
-            return 40; // above 6 bottles
+            return 40; // bulk quantity above 20 cans = ₹40 each
         }
     }
-    // For other products, use their base price (passed in addToCart)
-    return null; // indicates use provided price
+    return 30; // default fallback
 }
+
+function getPriceByName(name, qty) {
+    if (!name) return 30;
+    if (name.includes('Normal') || name.includes('నార్మల్') || name.includes('20L') || name.includes('20 లీటర్ల')) {
+        return getPrice('p1', qty);
+    }
+    if (name.includes('Cool') || name.includes('కూల్') || name.includes('16L') || name.includes('18L') || name.includes('Insulated') || name.includes('ఇన్సులేటెడ్')) {
+        return getPrice('p2', qty);
+    }
+    return 30;
+}
+
 const qtyTracker = {
     p1: 1,
-    p2: 1,
-    p3: 1
+    p2: 1
 };
 
 let currentLang = localStorage.getItem('saisharanya_lang') || 'en';
@@ -48,7 +56,8 @@ const translations = {
         topCall: "Order Line:",
         badgeRo: "10-Stage RO Purified",
         badgeCool: "Icy Chilled Water",
-        badge5km: "Supply up to 5km Out of Town",
+        badge5km: "Supply up to 1km Out of Town",
+        badge1km: "Supply up to 1km Out of Town",
         navHome: "Home",
         navProducts: "Water Cans",
         navSub: "Doorstep Pass",
@@ -59,9 +68,9 @@ const translations = {
         waBtn: "WhatsApp Order",
         heroBadge: "Kalwakurthy's Most Trusted Mineral & Cool Water Supplier",
         heroTitle: "Promise of Pure Mineral Hydration & Icy Chilled Refreshment",
-        heroDesc: "Proprietor <strong>Rajashekhar (Appa)</strong> welcomes you to Saisharanya RO & Cool Water. We deliver hygienically sealed 20L Normal RO Mineral Jars and heavy-duty 16L / 18L Insulated Chilled Water Cans straight to your home, office, or function venue in Kalwakurthy town & up to 5km out of town.",
+        heroDesc: "Proprietor <strong>Rajashekhar (Appa)</strong> welcomes you to Saisharanya RO & Cool Water. We deliver hygienically sealed 20L Normal RO Mineral Jars and heavy-duty 18L Insulated Chilled Water Cans straight to your home, office, or function venue in Kalwakurthy town & up to 1km out of town.",
         checkBtn: "Check Delivery",
-        deliveryOk: "Express Delivery Available in Kalwakurthy Town & up to 5km out of town (nominal extra delivery charges apply)!",
+        deliveryOk: "Express Delivery Available in Kalwakurthy Town & up to 1km out of town (nominal extra delivery charges apply)!",
         orderCta: "Order Water Cans Now",
         subCta: "Monthly Subscription",
         heroCardBadge: "Direct Supply for Functions & Events",
@@ -72,20 +81,27 @@ const translations = {
         m1Title: "10-Stage RO Purified",
         m1Desc: "Strict TDS control & UV micro-sterilization",
         m2Title: "Insulated Cool Cans",
-        m2Desc: "Heavy-duty 16L & 18L cans stay cold for 24 hrs",
+        m2Desc: "Heavy-duty 18L cans stay cold for 24 hrs",
         m3Title: "Swift Doorstep Supply",
-        m3Desc: "Town delivery & up to 5km out of town with extra charges",
+        m3Desc: "Town delivery & up to 1km out of town with extra charges",
         m4Title: "Function Bulk Orders",
         m4Desc: "Specialized bulk supply for weddings & functions",
         prodSub: "OUR PRODUCT CATALOG",
         prodTitle: "Hygienic RO Water & Insulated Chilled Cans",
         prodDesc: "Choose from our premium 20 Litre normal RO jars or heavy-duty insulated chilled water cans for long-lasting freshness.",
+        returnNoticeBanner: "* Important Notice: Normal water bottles will be taken back after pouring. Cool cans must be returned after use within 1 day.",
+        p1ReturnNotice: "* Bottles will be taken back immediately after pouring the water",
+        p2ReturnNotice: "* Cool cans must be returned after use within 1 day",
+        tierTitle: "Volume Discounts:",
         p1Tag: "Normal Temperature RO",
         p1Name: "20 Litre Normal RO Mineral Water Jar",
         p1Desc: "Pure, mineral-rich drinking water processed via multi-stage RO purification. Ideal for daily drinking at homes & offices.",
         p1F1: "Hygienically Sealed Blue Jar",
         p1F2: "Balanced Mineral & TDS Levels",
         p1F3: "Standard Dispenser Compatible",
+        p1T1: "₹30 each for quantity 1",
+        p1T2: "₹20 each for quantities 2–10",
+        p1T3: "₹15 each for quantities above 10 (Bulk Discount)",
         perJar: "/ per jar",
         perCan: "/ per can",
         addBtn: "Add to Order",
@@ -95,12 +111,8 @@ const translations = {
         p2F1: "High Insulation (Stays Cold 24 Hrs)",
         p2F2: "Built-in Leakproof Tap",
         p2F3: "Easy Carry Sturdy Handle",
-        p3Tag: "Heavy-Duty Bulk Cool",
-        p3Name: "18 Litre Heavy-Duty Chilled Cool Can",
-        p3Desc: "Our largest capacity premium insulated cool water can. Specially formulated for high-volume requirements, long functions & shops.",
-        p3F1: "Max 18L Volume Capacity",
-        p3F2: "Premium Tough Thermal Shell",
-        p3F3: "Instant Tap Dispensing",
+        p2T1: "₹50 each for regular orders (up to 20 cans)",
+        p2T2: "₹40 each for bulk quantities (above 20 cans)",
         subBadge: "DOORSTEP SUBSCRIPTION PLANNER",
         subTitle: "Never Run Out of Pure Water. Save Big with Monthly Passes!",
         subDesc: "Select your daily requirement to calculate your monthly jar pass. Enjoy guaranteed morning doorstep delivery with zero delivery charges in town.",
@@ -131,7 +143,7 @@ const translations = {
         st6Desc: "Enriched with vital minerals like Calcium & Magnesium for daily health.",
         eventBadge: "WEDDINGS & FUNCTIONS SPECIALIST",
         eventTitle: "Specialized Bulk Supply for Functions & Events",
-        eventDesc: "We specialize in bulk chilled & normal RO water supply for Marriage Halls, Receptions, Housewarming, Birthday Parties, and Corporate Gatherings across Kalwakurthy town & up to 5km radius.",
+        eventDesc: "We specialize in bulk chilled & normal RO water supply for Marriage Halls, Receptions, Housewarming, Birthday Parties, and Corporate Gatherings across Kalwakurthy town & up to 1km radius.",
         evP1: "Guaranteed Icy Chilled Water Cans throughout the event duration.",
         evP2: "On-time venue delivery with extra backup cans available on site.",
         evP3: "Special discounted wholesale rates for bulk function orders.",
@@ -141,17 +153,17 @@ const translations = {
         galTitle: "Our Plant, Stock & Delivery Fleet",
         galDesc: "Take a look at our professional infrastructure, insulated cool water stock, and delivery vehicles ready to serve you.",
         gCap1: "Official Business Banner & Visiting Card",
-        gCap2: "Hygienic Warehouse Stock of 16L/18L Cool Cans",
+        gCap2: "Hygienic Warehouse Stock of 18L Cool Cans",
         gCap3: "Tata Ace Delivery Truck Loaded for Supply",
         gCap4: "Outdoor Stacking & Auto Delivery Fleet",
-        footAbout: "Providing 100% purified mineral RO drinking water and icy chilled insulated water cans for households, commercial shops, offices, and auspicious events in Kalwakurthy town & up to 5km out of town with nominal charges.",
+        footAbout: "Providing 100% purified mineral RO drinking water and icy chilled insulated water cans for households, commercial shops, offices, and auspicious events in Kalwakurthy town & up to 1km out of town with nominal charges.",
         footBrandTag: "Saisharanya RO & Cool Water - Balaram Nagar, Kalwakurthy",
         footLinksTitle: "Quick Links",
         footContactTitle: "Contact & Business Details",
         proprietorFull: "Rajashekhar (Appa)",
         footPhoneLabel: "Phone & WhatsApp Orders",
         footLocLabel: "Location Address",
-        footLocVal: "Balaram Nagar, Kalwakurthy, Telangana 509324 (Supply up to 5km radius)",
+        footLocVal: "Balaram Nagar, Kalwakurthy, Telangana 509324 (Supply up to 1km radius)",
         footHoursLabel: "Working Hours",
         footHoursVal: "Monday - Sunday: 6:00 AM - 9:00 PM",
         footPureTag: "100% Pure RO Mineral Water",
@@ -165,7 +177,8 @@ const translations = {
         topCall: "ఆర్డర్లకై సంప్రదించండి:",
         badgeRo: "10-స్టేజ్ RO ప్యూరిఫైడ్",
         badgeCool: "ఐస్ కూల్ వాటర్",
-        badge5km: "టౌన్ బయట 5km వరకు సప్లై",
+        badge5km: "టౌన్ బయట 1km వరకు సప్లై",
+        badge1km: "టౌన్ బయట 1km వరకు సప్లై",
         navHome: "హోమ్",
         navProducts: "వాటర్ క్యాన్లు",
         navSub: "మంత్లీ సబ్‌స్క్రిప్షన్",
@@ -176,9 +189,9 @@ const translations = {
         waBtn: "వాట్సాప్ ఆర్డర్",
         heroBadge: "కల్వకుర్తిలో అత్యంత విశ్వసనీయ మినరల్ & కూల్ వాటర్ సప్లైయర్",
         heroTitle: "100% స్వచ్ఛమైన మినరల్ & ఐస్ కూల్ వాటర్ సప్లై",
-        heroDesc: "ప్రొప్రైటర్ <strong>రాజశేఖర్ (అప్ప)</strong> గారి సాయి శరణ్య వాటర్ ప్లాంట్‌కు స్వాగతం. కల్వకుర్తి టౌన్ మరియు టౌన్ బయట 5km పరిధి వరకు మీ ఇల్లు, ఆఫీసు లేదా శుభకార్యములకు 20L RO మినరల్ వాటర్ మరియు 16L/18L కూల్ వాటర్ క్యాన్లు సప్లై చేయబడును.",
+        heroDesc: "ప్రొప్రైటర్ <strong>రాజశేఖర్ (అప్ప)</strong> గారి సాయి శరణ్య వాటర్ ప్లాంట్‌కు స్వాగతం. కల్వకుర్తి టౌన్ మరియు టౌన్ బయట 1km పరిధి వరకు మీ ఇల్లు, ఆఫీసు లేదా శుభకార్యములకు 20L RO మినరల్ వాటర్ మరియు 18L కూల్ వాటర్ క్యాన్లు సప్లై చేయబడును.",
         checkBtn: "డెలివరీ చెక్",
-        deliveryOk: "కల్వకుర్తి టౌన్ మరియు టౌన్ బయట 5km పరిధి వరకు డోర్‌స్టెప్ డెలివరీ లభించును (స్వల్ప ఎక్స్‌ట్రా ఛార్జీలు వర్తించును)!",
+        deliveryOk: "కల్వకుర్తి టౌన్ మరియు టౌన్ బయట 1km పరిధి వరకు డోర్‌స్టెప్ డెలివరీ లభించును (స్వల్ప ఎక్స్‌ట్రా ఛార్జీలు వర్తించును)!",
         orderCta: "ఇప్పుడే ఆర్డర్ చేయండి",
         subCta: "నెలవారీ సబ్‌స్క్రిప్షన్",
         heroCardBadge: "శుభకార్యములకు ఆర్డర్లపై సప్లై చేయబడును",
@@ -189,20 +202,27 @@ const translations = {
         m1Title: "10-స్టేజ్ RO ప్యూరిఫికేషన్",
         m1Desc: "సరైన TDS కంట్రోల్ & UV స్టెరిలైజేషన్",
         m2Title: "ఇన్సులేటెడ్ కూల్ క్యాన్లు",
-        m2Desc: "16L & 18L క్యాన్లలో వాటర్ 24 గంటలు చల్లగా ఉంటుంది",
+        m2Desc: "18L క్యాన్లలో వాటర్ 24 గంటలు చల్లగా ఉంటుంది",
         m3Title: "వేగవంతమైన డోర్‌స్టెప్ సప్లై",
-        m3Desc: "టౌన్ మరియు 5km పరిధి బయట వరకు ఎక్స్‌ట్రా ఛార్జీలతో సప్లై",
+        m3Desc: "టౌన్ మరియు 1km పరిధి బయట వరకు ఎక్స్‌ట్రా ఛార్జీలతో సప్లై",
         m4Title: "శుభకార్యములకు బల్క్ ఆర్డర్లు",
         m4Desc: "వివాహాలు మరియు పండుగలకు స్పెషల్ సప్లై",
         prodSub: "మా ప్రొడక్ట్ క్యాటలాగ్",
         prodTitle: "హైజీనిక్ RO వాటర్ & కూల్ వాటర్ క్యాన్లు",
-        prodDesc: "మీ అవసరానికి తగినట్లుగా 20 లీటర్ల నార్మల్ RO జార్లు లేదా 16L/18L ఇన్సులేటెడ్ కూల్ వాటర్ క్యాన్లను ఎంచుకోండి.",
+        prodDesc: "మీ అవసరానికి తగినట్లుగా 20 లీటర్ల నార్మల్ RO జార్లు లేదా 18L ఇన్సులేటెడ్ కూల్ వాటర్ క్యాన్లను ఎంచుకోండి.",
+        returnNoticeBanner: "* ముఖ్య గమనిక: నార్మల్ వాటర్ బాటిళ్లు నీరు పోసుకున్న వెంటనే ఇవ్వవలెను, కూల్ క్యాన్లు ఉపయోగించిన 1 రోజు లోపు తిరిగి ఇవ్వవలెను.",
+        p1ReturnNotice: "* నార్మల్ వాటర్ బాటిళ్లు నీరు పోసుకున్న వెంటనే తిరిగి తీసుకోబడును",
+        p2ReturnNotice: "* ఉపయోగించిన 1 రోజు లోపు కూల్ క్యాన్లను తిరిగి ఇవ్వవలెను",
+        tierTitle: "డిస్కౌంట్ ధరల వివరాలు:",
         p1Tag: "నార్మల్ టెంపరేచర్ RO",
         p1Name: "20 లీటర్ల నార్మల్ RO మినరల్ వాటర్ జార్",
         p1Desc: "ఇల్లు మరియు ఆఫీసులలో రోజువారీ తాగునీటికి అనువైన 100% స్వచ్ఛమైన మినరల్ వాటర్.",
         p1F1: "హైజీనిక్ సీల్డ్ బ్లూ జార్",
-        p1F2: "సమతుల్య మినరల్స్ & ప్రొఫెషనల్ TDS",
+        p1F2: "సమతుల్య మినరల్స్ & సరైన TDS లెవెల్స్",
         p1F3: "అన్ని డిస్పెన్సర్లకు అనుకూలం",
+        p1T1: "1 జార్ ఆర్డర్‌కు ₹30 ఒక్కోదానికి",
+        p1T2: "2 నుండి 10 జార్లకు ₹20 ఒక్కోదానికి",
+        p1T3: "10 జార్ల కంటే ఎక్కువైతే ₹15 ఒక్కోదానికి (బల్క్ డిస్కౌంట్)",
         perJar: "/ జార్‌కు",
         perCan: "/ క్యాన్‌కు",
         addBtn: "ఆర్డర్‌కు జోడించు",
@@ -211,13 +231,9 @@ const translations = {
         p2Desc: "24 గంటల పాటు వాటర్ ఐస్ కూల్‌గా ఉంచే డబుల్ వాల్ ఇన్సులేటెడ్ క్యాన్ విత్ బిల్ట్-ఇన్ ట్యాప్.",
         p2F1: "24 గంటలు చల్లగా ఉంచే ఇన్సులేషన్",
         p2F2: "లీక్‌ప్రూఫ్ క్వాలిటీ ట్యాప్",
-        p2F3: "సులభంగా తీసుకెళ్లే హ్యాండిల్",
-        p3Tag: "హెవీ డ్యూటీ బల్క్ కూల్",
-        p3Name: "18 లీటర్ల హెవీ డ్యూటీ కూల్ వాటర్ క్యాన్",
-        p3Desc: "ఫంక్షన్లు, షాపులు మరియు ఎక్కువ మంది ఉన్న చోట ఉపయోగపడే లార్జెస్ట్ కెపాసిటీ కూల్ క్యాన్.",
-        p3F1: "మాగ్జిమం 18 లీటర్ల కెపాసిటీ",
-        p3F2: "బలమైన థర్మల్ ఔటర్ బాడీ",
-        p3F3: "ఫాస్ట్ వాటర్ డిస్పెన్సింగ్ ట్యాప్",
+        p2F3: "సులభంగా తీసుకెళ్లే దృఢమైన హ్యాండిల్",
+        p2T1: "20 క్యాన్ల వరకు సాధారణ ఆర్డర్లకు ₹50 ఒక్కో క్యాన్‌కు",
+        p2T2: "20 క్యాన్ల కంటే ఎక్కువ బల్క్ ఆర్డర్లకు ₹40 మాత్రమే",
         subBadge: "డోర్‌స్టెప్ సబ్‌స్క్రిప్షన్ ప్లానర్",
         subTitle: "మంత్లీ వాటర్ పాస్ - డిస్కౌంట్‌తో భారీగా ఆదా చేసుకోండి!",
         subDesc: "మీ రోజువారీ అవసరాన్ని ఎంచుకుని మంత్లీ ప్లాన్ లెక్కించండి. ఎలాంటి డెలివరీ ఛార్జీలు లేకుండా ఉదయాన్నే డోర్‌స్టెప్ డెలివరీ పొందండి.",
@@ -248,7 +264,7 @@ const translations = {
         st6Desc: "శరీరానికి అవసరమైన క్యాల్షియం, మెగ్నీషియం వంటి ఖనిజాలను అందించడం.",
         eventBadge: "వివాహాలు & శుభకార్యముల స్పెషలిస్ట్",
         eventTitle: "అన్ని రకాల శుభకార్యములకు ఆర్డర్లపై సప్లై చేయబడును",
-        eventDesc: "కల్వకుర్తి మరియు 5km పరిధి ప్రాంతాలలో వివాహాలు, గృహప్రవేశాలు, బర్త్‌డే పార్టీలు మరియు అన్ని రకాల శుభకార్యములకు స్పెషల్ బల్క్ కూల్ వాటర్ సప్లై.",
+        eventDesc: "కల్వకుర్తి మరియు 1km పరిధి ప్రాంతాలలో వివాహాలు, గృహప్రవేశాలు, బర్త్‌డే పార్టీలు మరియు అన్ని రకాల శుభకార్యములకు స్పెషల్ బల్క్ కూల్ వాటర్ సప్లై.",
         evP1: "ఫంక్షన్ ముగిసే వరకు వాటర్ ఐస్ కూల్‌గా ఉండేలా గ్యారంటీ.",
         evP2: "సమయానికి డెలివరీ మరియు స్పాట్‌లో ఎక్స్‌ట్రా బ్యాకప్ క్యాన్లు లభించును.",
         evP3: "ఫంక్షన్ ఆర్డర్లకు హోల్‌సేల్ డిస్కౌంట్ ధరలు.",
@@ -258,17 +274,17 @@ const translations = {
         galTitle: "వాటర్ ప్లాంట్, క్యాన్ల స్టాక్ & డెలివరీ వాహనాలు",
         galDesc: "మీకు సేవ చేయడానికి సిద్ధంగా ఉన్న మా ఆధునిక ప్లాంట్, కూల్ క్యాన్ల స్టాక్ మరియు డెలివరీ వాహనాలు.",
         gCap1: "సాయి శరణ్య వాటర్ విజిటింగ్ కార్డ్ & బ్యానర్",
-        gCap2: "పరిశుభ్రమైన 16L/18L కూల్ క్యాన్ల భారీ స్టాక్",
+        gCap2: "పరిశుభ్రమైన 18L కూల్ క్యాన్ల భారీ స్టాక్",
         gCap3: "డెలివరీకి సిద్ధంగా ఉన్న టాటా ఏస్ వాహనం",
         gCap4: "ఆటో మరియు ఆటో రిక్షా డెలివరీ వాహనాలు",
-        footAbout: "కల్వకుర్తి టౌన్ మరియు టౌన్ బయట 5km పరిధి వరకు ఇళ్ళు, దుకాణాలు, ఆఫీసులు మరియు శుభకార్యములకు 100% స్వచ్ఛమైన RO మినరల్ వాటర్ మరియు ఐస్ కూల్ వాటర్ క్యాన్లు సప్లై చేయబడును.",
+        footAbout: "కల్వకుర్తి టౌన్ మరియు టౌన్ బయట 1km పరిధి వరకు ఇళ్ళు, దుకాణాలు, ఆఫీసులు మరియు శుభకార్యములకు 100% స్వచ్ఛమైన RO మినరల్ వాటర్ మరియు ఐస్ కూల్ వాటర్ క్యాన్లు సప్లై చేయబడును.",
         footBrandTag: "సాయి శరణ్య కూల్ వాటర్ - బాలరాంనగర్, కల్వకుర్తి",
         footLinksTitle: "త్వరిత లింకులు",
         footContactTitle: "చిరునామా & వివరాలు",
         proprietorFull: "రాజశేఖర్ (అప్ప)",
         footPhoneLabel: "ఫోన్ & వాట్సాప్ ఆర్డర్లు",
         footLocLabel: "ప్లాంట్ చిరునామా",
-        footLocVal: "బాలరాంనగర్, కల్వకుర్తి, తెలంగాణ 509324 (5km పరిధి వరకు సప్లై)",
+        footLocVal: "బాలరాంనగర్, కల్వకుర్తి, తెలంగాణ 509324 (1km పరిధి వరకు సప్లై)",
         footHoursLabel: "పనిచేయు వేళలు",
         footHoursVal: "సోమవారం - ఆదివారం: ఉదయం 6:00 నుండి రాత్రి 9:00 వరకు",
         footPureTag: "100% ప్యూర్ RO మినరల్ వాటర్",
@@ -308,6 +324,7 @@ function switchLanguage(lang) {
         }
     });
 
+    initDynamicPrices();
     calculateSubscription();
     renderCart();
 }
@@ -315,6 +332,7 @@ function switchLanguage(lang) {
 // Initialize DOM Events
 document.addEventListener('DOMContentLoaded', () => {
     switchLanguage(currentLang);
+    initDynamicPrices();
 
     const checkBtn = document.getElementById('checkDeliveryBtn');
     if (checkBtn) {
@@ -327,7 +345,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (cartToggleBtn && cartModal) {
         cartToggleBtn.addEventListener('click', () => cartModal.classList.add('active'));
-        initDynamicPrices();
     }
     if (closeCartBtn && cartModal) {
         closeCartBtn.addEventListener('click', () => cartModal.classList.remove('active'));
@@ -444,6 +461,8 @@ function initDynamicPrices() {
 
     cartItemsContainer.innerHTML = '';
     cart.forEach((item, index) => {
+        // Dynamically recalculate unit price based on accumulated quantity
+        item.price = getPriceByName(item.name, item.qty);
         totalItems += item.qty;
         const itemTotal = item.price * item.qty;
         totalPrice += itemTotal;
@@ -491,8 +510,7 @@ function handlePincodeCheck() {
         return;
     }
 
-    // Kalwakurthy service area check (town & 5km radius)
-    // Reset to neutral class
+    // Kalwakurthy service area check (town & 1km radius)
     statusEl.className = 'delivery-status-msg';
     if (input.includes('kalwakurthy') || input.includes('balaram') || input.includes('509324') || input.includes('town') || input.includes('station')) {
         statusEl.innerHTML = currentLang === 'te' ?
@@ -501,8 +519,8 @@ function handlePincodeCheck() {
         statusEl.style.color = '#28a745';
     } else {
         statusEl.innerHTML = currentLang === 'te' ?
-            '<i class="fa-solid fa-circle-xmark"></i> మా సేవలు కల్వకుర్తి టౌన్ మరియు సమీప 5km పరిధిలో మాత్రమే లభ్యపడతాయి.' :
-            '<i class="fa-solid fa-circle-xmark"></i> Delivery is available only in Kalwakurthy town and its 5km radius.';
+            '<i class="fa-solid fa-circle-xmark"></i> మా సేవలు కల్వకుర్తి టౌన్ మరియు సమీప 1km పరిధిలో మాత్రమే లభ్యపడతాయి.' :
+            '<i class="fa-solid fa-circle-xmark"></i> Delivery is available only in Kalwakurthy town and its 1km radius.';
         statusEl.style.color = '#ef4444';
     }
     statusEl.style.display = 'block';
@@ -544,7 +562,7 @@ function orderSubscription() {
     const peopleEl = document.getElementById('peopleVal');
     const people = peopleEl ? peopleEl.textContent : '5';
     const waterTypeEl = document.querySelector('input[name="waterType"]:checked');
-    const waterType = waterTypeEl && waterTypeEl.value === 'normal' ? '20L Normal RO Water Jars' : '16L/18L Insulated Cool Water Cans';
+    const waterType = waterTypeEl && waterTypeEl.value === 'normal' ? '20L Normal RO Water Jars' : '18L Insulated Cool Water Cans';
     const jarsEl = document.getElementById('jarsPerMonth');
     const jars = jarsEl ? jarsEl.textContent : '';
     const priceEl = document.getElementById('finalSubPrice');
@@ -582,13 +600,15 @@ function checkoutWhatsApp() {
 
     let total = 0;
     cart.forEach((item, i) => {
-        const itemSub = item.price * item.qty;
+        const itemPrice = getPriceByName(item.name, item.qty);
+        const itemSub = itemPrice * item.qty;
         total += itemSub;
-        orderDetails += `${i + 1}. ${item.name} × ${item.qty} = ₹${itemSub}\n`;
+        orderDetails += `${i + 1}. ${item.name} × ${item.qty} = ₹${itemSub} (₹${itemPrice}/can)\n`;
     });
 
     orderDetails += `\n*TOTAL AMOUNT:* ₹${total}\n`;
-    orderDetails += `\nPlease call the above number to confirm exact home address and deliver at the earliest!`;
+    orderDetails += `*Note: Normal bottles taken after pouring; Cool cans returned within 1 day.*\n`;
+    orderDetails += `\nPlease confirm and deliver at the earliest!`;
 
     const encoded = encodeURIComponent(orderDetails);
     window.open(`https://wa.me/919490103736?text=${encoded}`, '_blank');
