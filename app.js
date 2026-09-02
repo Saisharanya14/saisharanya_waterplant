@@ -17,10 +17,10 @@ function getPrice(productId, qty) {
     }
     // Pricing rules for insulated cool cans (product p2)
     if (productId === 'p2') {
-        if (qty <= 20) {
-            return 50; // regular price for up to 20 cans = ₹50 each
+        if (qty <= 6) {
+            return 50; // regular price for up to 6 cans = ₹50 each
         } else {
-            return 40; // bulk quantity above 20 cans = ₹40 each
+            return 40; // bulk quantity above 6 cans = ₹40 each
         }
     }
     return 30; // default fallback
@@ -111,8 +111,8 @@ const translations = {
         p2F1: "High Insulation (Stays Cold 24 Hrs)",
         p2F2: "Built-in Leakproof Tap",
         p2F3: "Easy Carry Sturdy Handle",
-        p2T1: "₹50 each for regular orders (up to 20 cans)",
-        p2T2: "₹40 each for bulk quantities (above 20 cans)",
+        p2T1: "₹50 each for regular orders (up to 6 cans)",
+        p2T2: "₹40 each for bulk quantities (above 6 cans)",
         subBadge: "DOORSTEP SUBSCRIPTION PLANNER",
         subTitle: "Never Run Out of Pure Water. Save Big with Monthly Passes!",
         subDesc: "Select your daily requirement to calculate your monthly jar pass. Enjoy guaranteed morning doorstep delivery with zero delivery charges in town.",
@@ -232,8 +232,8 @@ const translations = {
         p2F1: "24 గంటలు చల్లగా ఉంచే ఇన్సులేషన్",
         p2F2: "లీక్‌ప్రూఫ్ క్వాలిటీ ట్యాప్",
         p2F3: "సులభంగా తీసుకెళ్లే దృఢమైన హ్యాండిల్",
-        p2T1: "20 క్యాన్ల వరకు సాధారణ ఆర్డర్లకు ₹50 ఒక్కో క్యాన్‌కు",
-        p2T2: "20 క్యాన్ల కంటే ఎక్కువ బల్క్ ఆర్డర్లకు ₹40 మాత్రమే",
+        p2T1: "6 క్యాన్ల వరకు సాధారణ ఆర్డర్లకు ₹50 ఒక్కో క్యాన్‌కు",
+        p2T2: "6 క్యాన్ల కంటే ఎక్కువ బల్క్ ఆర్డర్లకు ₹40 మాత్రమే",
         subBadge: "డోర్‌స్టెప్ సబ్‌స్క్రిప్షన్ ప్లానర్",
         subTitle: "మంత్లీ వాటర్ పాస్ - డిస్కౌంట్‌తో భారీగా ఆదా చేసుకోండి!",
         subDesc: "మీ రోజువారీ అవసరాన్ని ఎంచుకుని మంత్లీ ప్లాన్ లెక్కించండి. ఎలాంటి డెలివరీ ఛార్జీలు లేకుండా ఉదయాన్నే డోర్‌స్టెప్ డెలివరీ పొందండి.",
